@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-072028-90F9-GDWConjecture4132WeightedBondDifferenceRealRootedness",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Is it true that for every such pair $G,H$ the polynomial\n$$(-1)^{n-k}\\bigl(\\mu_G(t)-\\mu_H(t)\\bigr)$$\nis real-rooted, i.e. splits over $\\mathbb{R}$? The quantifiers include graphs with more than one connected component.",
+          "title": "González D’León–Wachs Conjecture 4.13(2) on real-rooted differences of weighted bond Möbius polynomials",
+          "value": "The conjecture asks for a stronger root-location property of differences of the weighted bond-poset Möbius polynomials under deletion of edges that preserves the number of connected components. It is related to the γ-positivity prediction in Conjecture 4.12(2)."
+        },
+        "zh": {
+          "statement": "对于每一对满足上述条件的图 $G,H$，多项式\n$$(-1)^{n-k}\\bigl(\\mu_G(t)-\\mu_H(t)\\bigr)$$\n是否为实根多项式，即是否在 $\\mathbb{R}$ 上完全分解？这里的量词涵盖有多个连通分量的图。",
+          "title": "González D’León–Wachs 猜想 4.13(2)：加权键偏序集莫比乌斯多项式之差的实根性",
+          "value": "该猜想研究在保持连通分量数不变的删边操作下，加权键偏序集莫比乌斯多项式之差是否满足更强的根位置性质，与猜想 4.12(2) 的 γ-正性预言相关。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Rafael S. González D’León",
+          "Michelle L. Wachs"
+        ],
+        "locator": "§4, Conjecture 4.13(2), pp. 26–27 (assertion on p. 27). The weighted bond poset and Möbius polynomial are defined in §2, pp. 8–10, including equation (2.1).",
+        "path": "README.md",
+        "prior_credit": "Rafael S. González D’León and Michelle L. Wachs pose Conjecture 4.13(2) in the cited version. TrureTuring provides a full formal refutation at the fixed declaration cited under prior-solution, by taking the disjoint unions of three triangles and their spanning three-vertex paths.",
+        "revision": "34c448d8bf06c8e62fad9b7b0905a73269c49e16",
+        "sha256": "cce643c1445b639b0a92b34525d3feeada0cac5070c6e85c3c2ce75a2e1a42a8"
+      },
+      "state": "preparing",
+      "target_digest": "cfec1bf0a37530e1c1d61fcd1fbba5fefb8f006fb3ba9629617870edef2ec524"
+    }
+  }
 }
