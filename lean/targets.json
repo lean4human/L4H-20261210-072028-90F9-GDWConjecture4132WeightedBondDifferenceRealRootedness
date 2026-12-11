@@ -24,6 +24,30 @@
           "value": "该猜想研究在保持连通分量数不变的删边操作下，加权键偏序集莫比乌斯多项式之差是否满足更强的根位置性质，与猜想 4.12(2) 的 γ-正性预言相关。"
         }
       },
+      "review": {
+        "boundary_cases": "Equality of graphs and the empty vertex set are allowed. The signed difference is zero when the graphs coincide and Polynomial.Splits allows zero. A singleton block has weight zero and a one-child merge has increment zero.",
+        "correspondence": {
+          "conclusion": "The target requires Polynomial.Splits over ℝ for (-1)^(n-k) times the polynomial for G minus the polynomial for H, with the subtraction inside the signed factor.",
+          "correspondence": "Finpartition and natural weights encode the source partitions. A bounded nonnegative increment gives the source order on each upper block. IsMax, the bottom, the integer incidence Möbius function and the total weight give the same sum as the paper.",
+          "definitions": "Section 2 defines weighted partitions, their refinement order and the induced subposet of connected blocks. It gives the singleton bottom, the incidence Möbius function in (2.1), and the maximal-element sum immediately after that equation.",
+          "hypotheses": "The finite vertex set is shared by the two simple graphs. Edge inclusion and equality of component counts express precisely the subgraph hypotheses. They permit disconnected graphs.",
+          "reviewer": "site-review-97AGOwvb_vEce-ejbf2ouH4ur3zbYS7pw9B995Qzjy8",
+          "scope": "The target registers the universal assertion of part (2). The fixed TrureTuring declaration is separately credited for a disproof of that assertion. The individual graph real-rootedness assertion is part (1).",
+          "source_statement": "Conjecture 4.13(2), arXiv:2608.08692v1, printed pages 26–27, asks for real-rootedness of the signed Möbius-polynomial difference for every graph and every subgraph with the same vertex and component counts."
+        },
+        "dependencies": "The frozen target uses Mathlib finite partitions, simple graphs and connectivity, finite orders, and the incidence algebra. The separate disproof imports the fixed TrureTuring refutation and transports the two polynomials.",
+        "domains": "A finite vertex type with decidable equality presents any finite vertex set, and graph adjacency is symmetric and loopless. Weights are natural numbers bounded by actual block cardinalities. The integer Möbius coefficients are cast into real polynomials.",
+        "evidence": {
+          "audit_sha256": "ff2fc0c1b1245b8d9501afd661219255d8d716a77eb970494bff8c795a5f5324",
+          "owner_pull_request": 1,
+          "proposal_sha256": "edb190c1fa5983cb64cf3cca4040f7276f98fb367e9539b3be69da4a176278cc"
+        },
+        "nonvacuity": "Every finite graph has an admissible pair with itself. The pinned certificate exhibits a proper spanning subgraph on nine vertices with three components in each graph, so the hypotheses support a nonzero difference on disconnected inputs.",
+        "preparer": "site-publication-34c448d8bf06c8e62fad9b7b0905a73269c49e16",
+        "reviewer": "site-review-97AGOwvb_vEce-ejbf2ouH4ur3zbYS7pw9B995Qzjy8",
+        "source_sha256": "cce643c1445b639b0a92b34525d3feeada0cac5070c6e85c3c2ce75a2e1a42a8",
+        "target_digest": "cfec1bf0a37530e1c1d61fcd1fbba5fefb8f006fb3ba9629617870edef2ec524"
+      },
       "source": {
         "authors": [
           "Rafael S. González D’León",
@@ -35,7 +59,7 @@
         "revision": "34c448d8bf06c8e62fad9b7b0905a73269c49e16",
         "sha256": "cce643c1445b639b0a92b34525d3feeada0cac5070c6e85c3c2ce75a2e1a42a8"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "cfec1bf0a37530e1c1d61fcd1fbba5fefb8f006fb3ba9629617870edef2ec524"
     }
   }

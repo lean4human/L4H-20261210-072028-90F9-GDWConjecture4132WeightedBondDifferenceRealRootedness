@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The source permits multiple components and H = G. The common type may also be empty and permits isolated vertices.",
+      "clause": "graph-pair",
+      "conclusion": "The two implications apply the same real-rootedness conclusion to each pair with the common vertex and component counts.",
+      "definitions": "The single finite vertex type V records the common vertex set and Nat.card of ConnectedComponent counts the graph components.",
+      "dependencies": "Mathlib SimpleGraph order compares edge relations and ConnectedComponent forms the quotient under vertex reachability.",
+      "hypotheses": "A subgraph of a finite graph with the same number of vertices has its whole vertex set. H ≤ G records edge inclusion on that set.",
+      "nonvacuity": "The fixed nine-vertex pair has strict edge inclusion and three components on each side, giving an admissible proper spanning subgraph.",
+      "quantifiers": "Conjecture 4.13 first takes an arbitrary graph G and then ranges over every subgraph H meeting the conditions in part (2).",
+      "scope_and_credit": "Conjecture 4.13(2) on printed pages 26–27 is the graph-pair assertion of González D’León and Wachs.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A singleton block allows only weight zero. The partition of an empty vertex set has no blocks and the off-block normalization still applies.",
+      "clause": "weighted-partitions",
+      "conclusion": "The carrier provides one normalized encoding of each weighted partition occurring in the paper.",
+      "definitions": "Finpartition of univ partitions all vertices into nonempty blocks. The Fin-valued function provides nonnegative integer weights and fixes off-block values to zero.",
+      "dependencies": "Mathlib Finpartition supplies the disjoint nonempty partition blocks and the covering of univ.",
+      "hypotheses": "The weight is strictly below the size of its own block. The ambient upper bound admits every such weight because the block lies in V.",
+      "nonvacuity": "The all-zero assignment is admissible on each partition. A block of size two also admits weight one.",
+      "quantifiers": "Every actual block of each partition has its own weight and satisfies the cardinality bound.",
+      "scope_and_credit": "Section 2, printed page 8, specifies the allowable weights for every block of a finite-set partition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A one-child upper block forces d to be zero. The empty partition has no upper block at which an increment is required.",
+      "clause": "weighted-refinement",
+      "conclusion": "Writing the upper weight as the child sum plus d gives precisely the allowed weight difference in the refinement relation.",
+      "definitions": "Children are exactly the lower blocks contained in the given upper block. Their cardinality is ℓ and childWeightSum sums their weights.",
+      "dependencies": "The Finpartition refinement order and the finite sum over attached lower blocks determine the comparison on weights.",
+      "hypotheses": "The underlying partition order ensures those children partition the upper block. The increment is natural and strictly smaller than their number.",
+      "nonvacuity": "A merge of two zero-weight singleton children into an adjacent pair admits both increments zero and one.",
+      "quantifiers": "The order requires an admissible increment for every actual upper block of each ordered pair of weighted partitions.",
+      "scope_and_credit": "Section 2, printed page 8, defines the original order before imposing induced-block connectivity.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A singleton block is connected even when its vertex is isolated. Disconnected graphs still admit partitions into such blocks.",
+      "clause": "connected-blocks",
+      "conclusion": "The resulting subposet is the weighted bond poset used to define the Möbius polynomial.",
+      "definitions": "The subtype restricts the weighted partition carrier to blockwise connected induced graphs and inherits its order.",
+      "dependencies": "Mathlib SimpleGraph.induce and SimpleGraph.Connected express the connectedness test on the vertex subset.",
+      "hypotheses": "Connectivity is tested in the induced graph on the block itself, with edges inherited from the input graph.",
+      "nonvacuity": "Every graph admits its singleton partition in the subtype. A block spanning an edge provides a connected two-vertex example.",
+      "quantifiers": "For each graph, membership of a weighted partition requires connectedness of the induced graph for every actual block.",
+      "scope_and_credit": "The definition is in Section 2, printed pages 8–9, and applies to each graph in the pair.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "With no vertices the singleton partition is empty and the defining bottom and connectivity conditions are satisfied.",
+      "clause": "singleton-bottom",
+      "conclusion": "The bottom of the source poset is the same element used as the first argument of the Lean incidence Möbius function.",
+      "definitions": "The connectedWeightedBottom constructor uses the bottom finite partition, whose blocks are singletons, and assigns zero weight.",
+      "dependencies": "Finpartition.mem_bot_iff identifies the singleton blocks and weightedBottom_le supplies the lower bound for the inherited order.",
+      "hypotheses": "Each singleton induces a connected graph and has weight zero by the block bound, so the constructor lies in the connected subtype.",
+      "nonvacuity": "For every graph the singletons and zero weights produce an actual least element, including for graphs with no edges.",
+      "quantifiers": "Each graph has one bottom element that lies below every connected weighted partition of its vertex set.",
+      "scope_and_credit": "Section 2, printed page 9, names the singleton bottom in the definition of the intervals used in the polynomial.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An edgeless graph has only the singleton partition with total weight zero. The same empty sum of block weights is zero for the empty partition.",
+      "clause": "mobius-polynomial",
+      "conclusion": "The sum of these monomials defines μ for each graph. Casting its integer coefficients to ℝ makes real splitting a polynomial predicate.",
+      "definitions": "The integer incidence Möbius value from bottom to the maximal element is the coefficient. The exponent sums its actual block weights.",
+      "dependencies": "IncidenceAlgebra.mu supplies the recurrence of (2.1). The real polynomial constructor uses IsMax and the finite sum totalBlockWeight.",
+      "hypotheses": "Weights and order are those of the connected-block subposet. Finiteness permits the filtered sum and the usual interval recurrence.",
+      "nonvacuity": "The bottom makes this finite poset nonempty, and a finite nonempty poset has a maximal element. An edgeless graph has polynomial one.",
+      "quantifiers": "For each graph the polynomial sums over all maximal elements of its own weighted bond poset, with one term per element.",
+      "scope_and_credit": "Section 2, printed pages 9–10, describes the maximal elements and gives the general Möbius-polynomial formula immediately after (2.1).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "If H = G the difference is zero and splits. If n = k the sign factor equals one.",
+      "clause": "signed-real-rooted-difference",
+      "conclusion": "Polynomial.Splits on Polynomial ℝ expresses the proposed real-rootedness of the signed difference.",
+      "definitions": "The Lean expression subtracts the H polynomial from the G polynomial and multiplies the difference by (-1) to the power n minus k.",
+      "dependencies": "The predicate uses Mathlib Polynomial.Splits and applies to exactly the two Möbius polynomials constructed from the two graphs.",
+      "hypotheses": "The common component count is at most the vertex count because components are nonempty, so the natural subtraction has the specified value.",
+      "nonvacuity": "The fixed certificate evaluates the universally quantified assertion on two distinct graphs with nine vertices and three components, where splitting fails.",
+      "quantifiers": "Every graph pair satisfying edge inclusion and equal component counts must satisfy the splitting predicate for its signed difference.",
+      "scope_and_credit": "The paper attributes the assertion in part (2) to González D’León and Wachs. TrureTuring supplies the separately pinned disproof.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "edb190c1fa5983cb64cf3cca4040f7276f98fb367e9539b3be69da4a176278cc",
+  "repository": "lean4human/L4H-20261210-072028-90F9-GDWConjecture4132WeightedBondDifferenceRealRootedness",
+  "reviewer_operation": "site-review-97AGOwvb_vEce-ejbf2ouH4ur3zbYS7pw9B995Qzjy8",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen statement and assumptions account for the common finite vertex set, the two graph quantifiers, edge inclusion, equal component counts, the full weighted partition definition and refinement, induced-block connectivity, the singleton bottom, the ordinary Möbius function, maximal elements, total weight, and the sign and splitting condition. Comparing with arXiv:2608.08692v1 Section 2 and Conjecture 4.13(2) gives the same proposition, including disconnected graph pairs. The paper poses the proposition and the pinned later result negates it.",
+  "source_digest": "cce643c1445b639b0a92b34525d3feeada0cac5070c6e85c3c2ce75a2e1a42a8",
+  "target_id": "proposition"
+}
